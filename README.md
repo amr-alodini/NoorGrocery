@@ -1,12 +1,14 @@
 # Noor Grocery API 🧾
 
-واجهة برمجية (RESTful Web API) لإدارة فواتير بقالة النور، تم تطويرها باستخدام **ASP.NET Core 8** و**Entity Framework Core** و**SQL Server**.
+RESTful Web API لإدارة فواتير بقالة النور، تم تطويره باستخدام **ASP.NET Core 8** و**Entity Framework Core** و**SQL Server**.
 
 يتيح المشروع إنشاء الفواتير واسترجاعها والبحث عنها حسب اسم العميل، بالإضافة إلى دعم تقسيم الصفحات (Pagination).
 
 تتم جميع عمليات حساب الفواتير والتحقق من صحة المدخلات على جانب الخادم (Server-Side).
 
-## المميزات (Features)
+---
+
+## 📌 Features | المميزات
 
 - إنشاء فاتورة تحتوي على عدة أصناف.
 - استرجاع فاتورة باستخدام رقمها التعريفي (ID).
@@ -19,7 +21,7 @@
 - استخدام Entity Framework Core Code First Migrations.
 - اختبارات وحدات آلية باستخدام xUnit.
 
-## التقنيات المستخدمة (Technologies)
+## 🛠️ Technologies | التقنيات المستخدمة
 
 - C#
 - ASP.NET Core Web API
@@ -30,10 +32,10 @@
 - xUnit
 - Swagger / OpenAPI
 
-## هيكل المشروع (Project Structure)
+## 📂 Project Structure | هيكل المشروع
 
 ```text
-noor_grocery/
+NoorGrocery/
 │
 ├── NoorGrocery.Api/
 │   ├── Controllers/
@@ -74,7 +76,7 @@ noor_grocery/
 └── README.md
 ```
 
-## متطلبات التشغيل (Requirements)
+## ⚙️ Requirements | متطلبات التشغيل
 
 قبل تشغيل المشروع، تأكد من تثبيت الأدوات التالية:
 
@@ -83,14 +85,14 @@ noor_grocery/
 3. [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms)
 4. [Visual Studio 2022](https://visualstudio.microsoft.com/) مع تثبيت ASP.NET and web development workload، أو استخدام .NET CLI.
 
-## طريقة تشغيل المشروع (Getting Started)
+## 🚀 Getting Started | طريقة تشغيل المشروع
 
-### 1. تحميل المشروع (Clone Repository)
+### 1. Clone Repository | تحميل المشروع
 
 افتح Terminal ونفّذ الأمر التالي:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/NoorGrocery.git
+git clone https://github.com/amr-alodini/NoorGrocery.git
 ```
 
 انتقل إلى مجلد المشروع:
@@ -99,41 +101,17 @@ git clone https://github.com/YOUR_USERNAME/NoorGrocery.git
 cd NoorGrocery
 ```
 
-استبدل `YOUR_USERNAME` باسم المستخدم الخاص بك على GitHub.
+### 2. Restore NuGet Packages | استعادة الحزم
 
-### 2. استعادة حزم NuGet (Restore Packages)
+> **ملاحظة لمستخدمي الإنترنت في اليمن:** قد تحتاج إلى تشغيل VPN للوصول إلى خادم NuGet، وذلك حسب مزود خدمة الإنترنت.
 
-نفّذ الأمر التالي لاستعادة جميع الحزم المطلوبة:
+جميع الحزم المطلوبة مضافة مسبقًا إلى المشروع، لذا يكفي تنفيذ الأمر التالي:
 
 ```bash
 dotnet restore
 ```
 
-إذا لم تكن حزم Entity Framework Core موجودة في المشروع، يمكنك تثبيتها باستخدام الأوامر التالية:
-
-```bash
-dotnet add NoorGrocery.Api/NoorGrocery.csproj package Microsoft.EntityFrameworkCore.SqlServer --version 8.0.24
-```
-
-```bash
-dotnet add NoorGrocery.Api/NoorGrocery.csproj package Microsoft.EntityFrameworkCore.Design --version 8.0.24
-```
-
-تثبيت أداة Entity Framework Core CLI:
-
-```bash
-dotnet tool install --global dotnet-ef --version 8.0.24
-```
-
-إذا كانت الأداة مثبتة مسبقًا:
-
-```bash
-dotnet tool update --global dotnet-ef --version 8.0.24
-```
-
-> ملاحظة: إذا كانت الحزم والأداة مثبتة بالفعل بالإصدارات المناسبة، فلا حاجة إلى إعادة تثبيتها.
-
-### 3. إعداد SQL Server
+### 3. Configure SQL Server | إعداد قاعدة البيانات
 
 تأكد من تشغيل خدمة SQL Server.
 
@@ -151,9 +129,9 @@ NoorGroceryDb
 
 يمكنك التأكد من اتصال SQL Server باستخدام SSMS.
 
-### 4. إعداد Connection String
+### 4. Configure Connection String | إعداد الاتصال
 
-افتح ملف:
+افتح الملف:
 
 ```text
 NoorGrocery.Api/appsettings.json
@@ -181,15 +159,13 @@ Server=localhost;Database=NoorGroceryDb;Trusted_Connection=True;TrustServerCerti
 
 تأكد من أن اسم الاتصال `DefaultConnection` مطابق للاسم المستخدم في `Program.cs`.
 
-**تنبيه:** لا ترفع كلمات المرور أو بيانات الاتصال الحساسة إلى GitHub. استخدم User Secrets أو Environment Variables عند الحاجة.
-
-### 5. إنشاء قاعدة البيانات (Database Migrations)
+### 5. Database Migrations | إنشاء قاعدة البيانات
 
 يستخدم المشروع أسلوب Code First، ويتم إنشاء وتحديث قاعدة البيانات باستخدام Entity Framework Core Migrations.
 
 بما أن ملفات Migrations موجودة بالفعل في المشروع، يمكنك تطبيقها مباشرة.
 
-باستخدام Visual Studio:
+**باستخدام Visual Studio:**
 
 1. افتح ملف `NoorGrocery.sln`.
 2. انتقل إلى Tools.
@@ -202,37 +178,39 @@ Server=localhost;Database=NoorGroceryDb;Trusted_Connection=True;TrustServerCerti
 Update-Database
 ```
 
-أو باستخدام .NET CLI من المجلد الرئيسي:
-
-```bash
-dotnet ef database update --project NoorGrocery.Api/NoorGrocery.csproj --startup-project NoorGrocery.Api/NoorGrocery.csproj
-```
-
 سيقوم EF Core بتطبيق جميع الـ Migrations الموجودة وإنشاء قاعدة البيانات إذا لم تكن موجودة.
 
-**ملاحظة:** لا تحتاج إلى إنشاء Migration جديدة عند تشغيل المشروع إذا كانت الـ Migrations المطلوبة موجودة بالفعل.
+### 6. Run API | تشغيل المشروع
 
-### 6. تشغيل المشروع (Run API)
+**باستخدام Visual Studio 2022:**
 
-لتشغيل المشروع باستخدام .NET CLI:
+افتح ملف `NoorGrocery.sln`، وتأكد أن `NoorGrocery.Api` هو Startup Project، ثم اضغط `F5` أو `Ctrl + F5`.
+
+سيعمل المشروع ويفتح Swagger تلقائيًا في المتصفح.
+
+**باستخدام .NET CLI:**
+
+نفّذ الأمر التالي من المجلد الرئيسي:
 
 ```bash
 dotnet run --project NoorGrocery.Api/NoorGrocery.csproj
 ```
 
-أو افتح المشروع في Visual Studio واجعل `NoorGrocery.Api` هو Startup Project، ثم اضغط F5 أو Ctrl + F5.
-
-بعد تشغيل التطبيق، سيظهر عنوان URL الخاص به في Terminal.
-
-افتح Swagger باستخدام الرابط الذي يظهر، وغالبًا يكون بالشكل التالي:
+بعد التشغيل، سيظهر في Terminal عنوان مثل:
 
 ```text
-https://localhost:PORT/swagger
+Now listening on: https://localhost:XXXX
 ```
 
-استبدل `PORT` برقم المنفذ الفعلي.
+انسخ الرابط وأضف `/swagger` في نهايته:
 
-## نقاط النهاية (API Endpoints)
+```text
+https://localhost:XXXX/swagger
+```
+
+---
+
+## 📡 API Endpoints | نقاط النهاية
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -240,11 +218,19 @@ https://localhost:PORT/swagger
 | GET | `/api/Invoices/{id}` | استرجاع فاتورة باستخدام ID |
 | GET | `/api/Invoices` | استرجاع الفواتير مع البحث وتقسيم الصفحات |
 
-## إنشاء فاتورة (Create Invoice)
+## 🧾 API Usage | استخدام الواجهة البرمجية
+
+### 1. Swagger Overview | نظرة عامة
+
+واجهة Swagger التي تتيح استعراض وتجربة نقاط النهاية (API Endpoints).
+
+![Swagger Overview](docs/Images/swagger-overview.jpg)
+
+### 2. Create Invoice | إنشاء فاتورة
 
 لإنشاء فاتورة جديدة، أرسل طلب POST يحتوي على اسم العميل وأصناف الفاتورة.
 
-مثال على Request Body:
+**Request Body:**
 
 ```json
 {
@@ -266,15 +252,19 @@ https://localhost:PORT/swagger
 
 يقوم الخادم بحساب جميع المبالغ تلقائيًا.
 
-### مثال على حساب الفاتورة
+![Create Invoice](docs/Images/create-invoice.jpg)
 
-| الصنف | الكمية | سعر الوحدة | الإجمالي |
+### 3. Invoice Calculation | حساب الفاتورة
+
+مثال على حساب فاتورة تحتوي على صنفين:
+
+| Item | Quantity | Unit Price | Total |
 |---|---:|---:|---:|
 | Rice | 2 | 500 | 1,000 |
 | Milk | 3 | 300 | 900 |
 | **Subtotal** | | | **1,900** |
 
-حساب الضريبة:
+**Tax Calculation:**
 
 ```text
 Tax Rate = 15%
@@ -288,7 +278,13 @@ Total = 1,900 + 285
 
 لا يحتاج العميل إلى إرسال الإجمالي النهائي؛ فالخادم هو المسؤول عن جميع عمليات الحساب.
 
-## منع تكرار الطلبات (Idempotency)
+### 4. Get Invoices | استرجاع الفواتير
+
+يمكن استرجاع الفواتير المخزنة في قاعدة البيانات باستخدام GET Request.
+
+![Get Invoices](docs/Images/get-invoices.jpg)
+
+### 5. Idempotency | منع تكرار الطلبات
 
 يتطلب إنشاء فاتورة جديدة إرسال ترويسة:
 
@@ -302,7 +298,7 @@ Idempotency-Key: invoice-order-001
 
 عند إعادة إرسال نفس طلب الفاتورة، يجب استخدام نفس قيمة `Idempotency-Key`.
 
-## التحقق من صحة المدخلات (Input Validation)
+### 6. Input Validation | التحقق من صحة المدخلات
 
 يتحقق المشروع من صحة بيانات الفاتورة قبل حفظها.
 
@@ -313,19 +309,27 @@ Idempotency-Key: invoice-order-001
 - إدخال كمية سالبة.
 - إدخال سعر وحدة غير صالح أو سالب.
 
+**Negative Quantity Validation:**
+
+![Negative Quantity Validation](docs/Images/get-invoices_lessthenzero.jpg)
+
+**Customer Name Validation:**
+
+![Customer Name Validation](docs/Images/get-invoices_noName.jpg)
+
 في هذه الحالات، يقوم الخادم بإرجاع استجابة خطأ مناسبة دون حفظ الفاتورة.
 
-## البحث وتقسيم الصفحات (Search & Pagination)
+### 7. Search & Pagination | البحث وتقسيم الصفحات
 
 يدعم Endpoint الخاص باسترجاع الفواتير البحث حسب اسم العميل وتقسيم النتائج إلى صفحات.
 
-مثال على استرجاع أول 10 فواتير:
+**استرجاع أول 10 فواتير:**
 
 ```http
 GET /api/Invoices?page=1&pageSize=10
 ```
 
-مثال على البحث حسب اسم العميل:
+**البحث حسب اسم العميل:**
 
 ```http
 GET /api/Invoices?customerName=Ahmed&page=1&pageSize=10
@@ -335,7 +339,9 @@ GET /api/Invoices?customerName=Ahmed&page=1&pageSize=10
 
 كما يمكن استخدام العدد الإجمالي للنتائج المطابقة لتحديد عدد الصفحات المتاحة.
 
-## الاختبارات الآلية (Automated Tests)
+![Search and Pagination](docs/Images/get-invoices_page_name.jpg)
+
+## 🧪 Automated Tests | الاختبارات الآلية
 
 يحتوي المشروع على مشروع اختبارات مستقل باستخدام xUnit.
 
@@ -353,51 +359,10 @@ dotnet test
 
 يقوم الأمر ببناء مشروع الاختبارات وتشغيل جميع الاختبارات وعرض نتائجها.
 
-الحزم المستخدمة:
+**Testing Packages:**
 
 - xUnit
 - Microsoft.NET.Test.Sdk
 - coverlet.collector
 
-## لقطات الشاشة (Screenshots)
-
-توضح الصور التالية واجهة Swagger والعمليات الأساسية التي يدعمها المشروع.
-
-### نظرة عامة على Swagger
-
-![Swagger Overview](docs/Images/swagger-overview.jpg)
-
-### إنشاء فاتورة (Create Invoice)
-
-![Create Invoice](docs/Images/create-invoice.jpg)
-
-### استرجاع الفواتير (Get Invoices)
-
-![Get Invoices](docs/Images/get-invoices.jpg)
-
-### التحقق من صحة المدخلات (Input Validation)
-
-**التحقق من الكمية السالبة:**
-
-![Negative Quantity Validation](docs/Images/get-invoices_lessthenzero.jpg)
-
-**التحقق من اسم العميل:**
-
-![Customer Name Validation](docs/Images/get-invoices_noName.jpg)
-
-### البحث وتقسيم الصفحات (Search & Pagination)
-
-![Search and Pagination](docs/Images/get-invoices_page_name.jpg)
-
-### اختبارات الوحدات (Unit Testing)
-
 ![Unit Tests](docs/Images/unit-tests.jpg)
-
-## ملاحظات (Notes)
-
-- يتم إنشاء قاعدة البيانات وتحديثها باستخدام Entity Framework Core Migrations.
-- تتم جميع عمليات حساب الفواتير على جانب الخادم.
-- نسبة الضريبة المستخدمة هي 15%.
-- العملة المستخدمة هي الريال اليمني (YER).
-- يجب تضمين مجلد Migrations عند رفع المشروع إلى GitHub.
-- لا تقم برفع بيانات الاتصال الحساسة أو كلمات المرور إلى المستودع.
