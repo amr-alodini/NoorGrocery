@@ -17,7 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MyFirstRestAPI_Porject\NoorGrocery.csproj" />
+   
+    <ProjectReference Include="..\NoorGrocery.Api\NoorGrocery.csproj" />
   </ItemGroup>
 
   <ItemGroup>
